@@ -5,7 +5,6 @@
 //  and a recipe category filter.
 // =============================================================
 import GLightbox from 'glightbox';
-import 'glightbox/dist/css/glightbox.min.css';
 
 // ---- Accessible mobile navigation toggle ----
 const initNavToggle = () => {
@@ -88,7 +87,21 @@ const initLightbox = () => {
     }
   });
 
-  GLightbox({ selector: '.glightbox', loop: true });
+  GLightbox({
+    selector: '.glightbox',
+    loop: true,
+    moreText: 'Ver más',
+    lightboxHTML: `<div id="glightbox-body" class="glightbox-container" tabindex="-1" role="dialog" aria-modal="true" aria-label="Galería de imágenes" aria-hidden="false">
+      <div class="gloader visible"></div>
+      <div class="goverlay"></div>
+      <div class="gcontainer">
+        <div id="glightbox-slider" class="gslider"></div>
+        <button class="gclose gbtn" aria-label="Cerrar galería" data-taborder="3">{closeSVG}</button>
+        <button class="gprev gbtn" aria-label="Imagen anterior" data-taborder="2">{prevSVG}</button>
+        <button class="gnext gbtn" aria-label="Imagen siguiente" data-taborder="1">{nextSVG}</button>
+      </div>
+    </div>`,
+  });
 };
 
 document.addEventListener('DOMContentLoaded', () => {
