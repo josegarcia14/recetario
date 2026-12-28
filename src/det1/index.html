@@ -183,6 +183,7 @@
                   "
                   alt="Sofrito de carne y verduras dorándose a fuego vivo en la paellera"
                   loading="lazy"
+                decoding="async"
                   width="350"
                   height="262"
                 />
@@ -213,6 +214,7 @@
                   "
                   alt="Arroz repartido homogéneamente sobre el caldo hirviendo con azafrán"
                   loading="lazy"
+                decoding="async"
                   width="350"
                   height="262"
                 />
@@ -243,6 +245,7 @@
                   "
                   alt="Detalle en primer plano del socarrat tostado y crujiente en el fondo"
                   loading="lazy"
+                decoding="async"
                   width="350"
                   height="262"
                 />
@@ -251,14 +254,48 @@
           </div>
 
           <h2>Vídeo</h2>
-          <div class="video">
-            <iframe
-              src="https://www.youtube-nocookie.com/embed/1MzMde4FzBM"
-              title="Vídeo: cómo preparar una paella valenciana paso a paso"
-              loading="lazy"
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-              allowfullscreen
-            ></iframe>
+          <div
+            class="video video-lite"
+            data-video-id="1MzMde4FzBM"
+            data-video-title="Vídeo: cómo preparar una paella valenciana paso a paso"
+          >
+            <picture class="video-lite__poster">
+              <source
+                srcset="../assets/images/paella-hero.jpg?as=avif&width=700"
+                type="image/avif"
+              />
+              <source
+                srcset="../assets/images/paella-hero.jpg?as=webp&width=700"
+                type="image/webp"
+              />
+              <img
+                src="../assets/images/paella-hero.jpg?width=700"
+                alt=""
+                loading="lazy"
+                decoding="async"
+                width="700"
+                height="391"
+              />
+            </picture>
+            <button
+              class="video-lite__btn"
+              type="button"
+              aria-label="Reproducir vídeo: cómo preparar una paella valenciana paso a paso"
+            >
+              <span class="video-lite__play-icon" aria-hidden="true">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M8 5v14l11-7z" />
+                </svg>
+              </span>
+              <span class="video-lite__caption">Pulsa para cargar y reproducir el vídeo (YouTube)</span>
+            </button>
+            <noscript>
+              <p>
+                <a href="https://www.youtube.com/watch?v=1MzMde4FzBM">
+                  Ver vídeo en YouTube: cómo preparar una paella valenciana paso a paso
+                </a>
+              </p>
+            </noscript>
           </div>
         </div>
       </article>

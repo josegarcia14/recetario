@@ -182,6 +182,7 @@
                   "
                   alt="Láminas de patatas confitándose a fuego muy suave en abundante aceite"
                   loading="lazy"
+                decoding="async"
                   width="350"
                   height="262"
                 />
@@ -212,6 +213,7 @@
                   "
                   alt="Mezcla reposada de patata confitada, cebolla pochada y huevo batido"
                   loading="lazy"
+                decoding="async"
                   width="350"
                   height="262"
                 />
@@ -242,6 +244,7 @@
                   "
                   alt="Tortilla de patatas redondeándose en los bordes dentro de la sartén"
                   loading="lazy"
+                decoding="async"
                   width="350"
                   height="262"
                 />
@@ -250,14 +253,48 @@
           </div>
 
           <h2>Vídeo</h2>
-          <div class="video">
-            <iframe
-              src="https://www.youtube-nocookie.com/embed/ULle2vGte8k"
-              title="Vídeo: cómo preparar una tortilla de patatas jugosa"
-              loading="lazy"
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-              allowfullscreen
-            ></iframe>
+          <div
+            class="video video-lite"
+            data-video-id="ULle2vGte8k"
+            data-video-title="Vídeo: cómo preparar una tortilla de patatas jugosa"
+          >
+            <picture class="video-lite__poster">
+              <source
+                srcset="../assets/images/tortilla-hero.jpg?as=avif&width=700"
+                type="image/avif"
+              />
+              <source
+                srcset="../assets/images/tortilla-hero.jpg?as=webp&width=700"
+                type="image/webp"
+              />
+              <img
+                src="../assets/images/tortilla-hero.jpg?width=700"
+                alt=""
+                loading="lazy"
+                decoding="async"
+                width="700"
+                height="391"
+              />
+            </picture>
+            <button
+              class="video-lite__btn"
+              type="button"
+              aria-label="Reproducir vídeo: cómo preparar una tortilla de patatas jugosa"
+            >
+              <span class="video-lite__play-icon" aria-hidden="true">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M8 5v14l11-7z" />
+                </svg>
+              </span>
+              <span class="video-lite__caption">Pulsa para cargar y reproducir el vídeo (YouTube)</span>
+            </button>
+            <noscript>
+              <p>
+                <a href="https://www.youtube.com/watch?v=ULle2vGte8k">
+                  Ver vídeo en YouTube: cómo preparar una tortilla de patatas jugosa
+                </a>
+              </p>
+            </noscript>
           </div>
         </div>
       </article>

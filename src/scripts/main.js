@@ -1,10 +1,10 @@
 // =============================================================
 //  Sabores de Casa - site behaviour
-//  External dependency: GLightbox (npm) for the image gallery.
+//  External dependency: GLightbox (npm), dynamically imported on
+//  detail pages only so non-gallery pages stay lightweight.
 //  Own interactivity: accessible nav toggle, current-page marker,
-//  and a recipe category filter.
+//  recipe category filter, and lite YouTube click-to-load facade.
 // =============================================================
-import GLightbox from 'glightbox';
 
 // ---- Accessible mobile navigation toggle ----
 const initNavToggle = () => {
@@ -72,11 +72,9 @@ const initFilter = () => {
   });
 };
 
-// ---- GLightbox for the detail-page image gallery ----
-// The anchors have no href in the HTML so the bundler leaves them alone.
-// Here we point each one to its thumbnail's already-resolved URL, which
-// also makes the links keyboard-focusable (progressive enhancement).
-const initLightbox = () => {
+// ---- GLightbox for the detail-page image gallery (dynamic lazy import) ----
+// Loaded asynchronously only on pages that actually contain a gallery.
+const initLightbox = async () => {
   const links = document.querySelectorAll('a.glightbox');
   if (links.length === 0) return;
 
@@ -86,6 +84,8 @@ const initLightbox = () => {
       link.setAttribute('href', img.currentSrc || img.src);
     }
   });
+
+  const { default: GLightbox } = await import('glightbox');
 
   GLightbox({
     selector: '.glightbox',
@@ -104,9 +104,40 @@ const initLightbox = () => {
   });
 };
 
+// ---- Lite YouTube embed facade (click-to-load) ----
+// Defers third-party YouTube iframe, scripts, fonts and cookies until click.
+const initLiteYouTube = () => {
+  document.querySelectorAll('.video-lite').forEach((wrapper) => {
+    const button = wrapper.querySelector('.video-lite__btn');
+    if (!button) return;
+
+    button.addEventListener(
+      'click',
+      () => {
+        const videoId = wrapper.dataset.videoId;
+        const title = wrapper.dataset.videoTitle || 'Vídeo de la receta';
+        if (!videoId) return;
+
+        const iframe = document.createElement('iframe');
+        iframe.src = `https://www.youtube-nocookie.com/embed/${videoId}?autoplay=1&rel=0`;
+        iframe.title = title;
+        iframe.allow =
+          'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
+        iframe.allowFullscreen = true;
+
+        wrapper.replaceChildren(iframe);
+        wrapper.classList.add('is-playing');
+        iframe.focus();
+      },
+      { once: true }
+    );
+  });
+};
+
 document.addEventListener('DOMContentLoaded', () => {
   initNavToggle();
   markCurrentPage();
   initFilter();
   initLightbox();
+  initLiteYouTube();
 });
