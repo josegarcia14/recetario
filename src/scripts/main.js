@@ -85,7 +85,11 @@ const initLightbox = async () => {
     }
   });
 
-  const { default: GLightbox } = await import('glightbox');
+  const [mod] = await Promise.all([
+    import('glightbox'),
+    import('glightbox/dist/css/glightbox.min.css'),
+  ]);
+  const GLightbox = typeof mod === 'function' ? mod : mod.default;
 
   GLightbox({
     selector: '.glightbox',
